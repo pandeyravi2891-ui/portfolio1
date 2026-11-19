@@ -140,7 +140,7 @@ function About() {
                 <div className="text-blue-600 text-lg mb-1">
                   <SiLeetcode />
                 </div>
-                <p className="font-extrabold text-2xl text-slate-900">500+</p>
+                <p className="font-extrabold text-2xl text-slate-900">600+</p>
                 <p className="text-xs text-slate-500">Problems Solved</p>
               </div>
             </div>
