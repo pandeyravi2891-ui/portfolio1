@@ -12,7 +12,7 @@ import {
   FaGithub,
 } from "react-icons/fa";
 import { RiTailwindCssFill, RiNextjsFill } from "react-icons/ri";
-import { SiExpress, SiMongodb, SiPostman, SiLeetcode } from "react-icons/si";
+import { SiExpress, SiMongodb, SiPostman, SiLeetcode ,SiRedis} from "react-icons/si";
 import { IoLogoFigma } from "react-icons/io5";
 import { TbApi } from "react-icons/tb";
 import { VscVscode } from "react-icons/vsc";
@@ -226,7 +226,19 @@ const skillsData = [
     accentBorder: "hover:border-orange-400/60",
     pillBg: "bg-orange-50 text-orange-700 border-orange-200/80",
     badge: "Core Skill",
-  }
+  },
+  {
+    id: "redis",
+    name: "Redis",
+    category: "Tools",
+    tag: "In-Memory Data Store",
+    description: "Fast caching, OTP management, temporary data storage, and background job processing with BullMQ",
+    icon: SiRedis,
+    iconColor: "text-red-600",
+    accentBorder: "hover:border-red-400/60",
+    pillBg: "bg-red-50 text-red-700 border-red-200/80",
+    badge: "Backend"
+}
 ];
 
 
