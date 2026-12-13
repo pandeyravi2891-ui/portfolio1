@@ -136,21 +136,21 @@ function About() {
                 <p className="text-xs text-slate-500">Commitment</p>
               </div>
 
-              <div className="glass-card p-4 flex flex-col items-center justify-center rounded-2xl border border-white/90 text-center">
+              <a href="https://leetcode.com/u/Ravikant321/" className="glass-card p-4 flex flex-col items-center justify-center rounded-2xl border border-white/90 text-center">
                 <div className="text-blue-600 text-lg mb-1">
                   <SiLeetcode />
                 </div>
                 <p className="font-extrabold text-2xl text-slate-900">700+</p>
                 <p className="text-xs text-slate-500">Problems Solved</p>
-              </div>
+              </a>
 
-              <div className="glass-card p-4 flex flex-col items-center justify-center rounded-2xl border border-white/90 text-center">
+              <a href="https://www.geeksforgeeks.org/profile/royalbrahman?tab=activity" className="glass-card p-4 flex flex-col items-center justify-center rounded-2xl border border-white/90 text-center">
                 <div className="text-blue-600 text-lg mb-1">
                   <SiGeeksforgeeks  />
                 </div>
                 <p className="font-extrabold text-2xl text-slate-900">20+</p>
                 <p className="text-xs text-slate-500">Problems Solved</p>
-              </div>
+              </a>
             </div>
           </div>
         </div>
