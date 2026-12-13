@@ -230,14 +230,14 @@ const skillsData = [
   {
     id: "redis",
     name: "Redis",
-    category: "Tools",
+    category: "Backend",
     tag: "In-Memory Data Store",
     description: "Fast caching, OTP management, temporary data storage, and background job processing with BullMQ",
     icon: SiRedis,
     iconColor: "text-red-600",
     accentBorder: "hover:border-red-400/60",
     pillBg: "bg-red-50 text-red-700 border-red-200/80",
-    badge: "Backend"
+    badge: "Database"
 }
 ];
 
