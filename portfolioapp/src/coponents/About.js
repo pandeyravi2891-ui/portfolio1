@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Ravi from "./ravi.png";
 import { FiUser } from "react-icons/fi";
 import { IoCodeSlash, IoCalendarClearOutline } from "react-icons/io5";
@@ -13,6 +13,43 @@ import { LiaSchoolSolid } from "react-icons/lia";
 import { SiLeetcode , SiGeeksforgeeks  } from "react-icons/si";
 
 function About() {
+  const [totalSolved, setTotalSolved] = useState(null);
+  const [gfgTotalSolved, setGfgTotalSolved] = useState(null);
+
+  useEffect(() => {
+    let isMounted = true;
+    const baseUrl = process.env.REACT_APP_API_URL || "http://localhost:3000";
+
+    const fetchSolvedCount = async (endpoint, setter, label) => {
+      try {
+        const response = await fetch(`${baseUrl}${endpoint}`);
+        if (!response.ok) {
+          throw new Error(`Failed to fetch ${label} stats`);
+        }
+        const data = await response.json();
+        if (isMounted && data.success && typeof data.totalSolved === "number") {
+          setter(data.totalSolved);
+        } else if (isMounted) {
+          setter("--");
+        }
+      } catch (error) {
+        console.error(`Error fetching ${label} totalSolved:`, error);
+        if (isMounted) {
+          setter("--");
+        }
+      }
+    };
+
+    Promise.all([
+      fetchSolvedCount("/api/v1/leetcode/Ravikant321", setTotalSolved, "LeetCode"),
+      fetchSolvedCount("/api/v1/geeksforgeeks/royalbrahman", setGfgTotalSolved, "GeeksforGeeks"),
+    ]);
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
     <section id="about" className="py-20 px-4 text-slate-800 relative overflow-hidden">
       {/* Background Decorative Glows */}
@@ -140,7 +177,9 @@ function About() {
                 <div className="text-blue-600 text-lg mb-1">
                   <SiLeetcode />
                 </div>
-                <p className="font-extrabold text-2xl text-slate-900">700+</p>
+                <p className="font-extrabold text-2xl text-slate-900">
+                  {totalSolved !== null ? totalSolved : "..."}
+                </p>
                 <p className="text-xs text-slate-500">Problems Solved</p>
               </a>
 
@@ -148,7 +187,9 @@ function About() {
                 <div className="text-blue-600 text-lg mb-1">
                   <SiGeeksforgeeks  />
                 </div>
-                <p className="font-extrabold text-2xl text-slate-900">20+</p>
+                <p className="font-extrabold text-2xl text-slate-900">
+                  {gfgTotalSolved !== null ? gfgTotalSolved : "..."}
+                </p>
                 <p className="text-xs text-slate-500">Problems Solved</p>
               </a>
             </div>
