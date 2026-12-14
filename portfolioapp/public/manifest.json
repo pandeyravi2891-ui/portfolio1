@@ -1,12 +1,12 @@
 
 {
   "short_name": "Ravi Pandey",
-  "name": "Ravi Pandey | Full Stack Web Developer",
+  "name": "Ravi Kant Pandey | Full Stack Web Developer",
   "icons": [
     {
-      "src": "/ravi-portfolio-favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/favicon.png",
+      "sizes": "96x96",
+      "type": "image/png",
       "purpose": "any"
     }
   ],
