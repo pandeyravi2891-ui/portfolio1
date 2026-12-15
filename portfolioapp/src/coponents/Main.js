@@ -7,6 +7,29 @@ import { ReactTyped } from "react-typed";
 import { motion } from "framer-motion";
 
 function Main() {
+
+
+  const handleResume = () => {
+    // Resume ko new tab mein open karo
+    window.open(
+      "https://drive.google.com/file/d/16I0pSJ3846bAqdDpeRrn6X9B3YumNoSF/preview",
+      "_blank"
+    );
+
+    // Resume automatically download karo
+    const link = document.createElement("a");
+
+    link.href =
+      "https://drive.google.com/uc?export=download&id=16I0pSJ3846bAqdDpeRrn6X9B3YumNoSF";
+
+    link.download = "Ravi_Kant_Pandey_Resume.pdf";
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+
   return (
     <section id="home" className="flex flex-col justify-center items-center py-12 md:py-24 relative px-4 text-slate-800">
       {/* Background Ambient Glows */}
@@ -61,17 +84,17 @@ function Main() {
                 View Projects
               </div>
             </a>
+
             <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-              }}
+              onClick={handleResume}
             >
               <div className="glass-card hover:bg-white text-slate-700 hover:text-slate-900 border border-white/90 hover:border-blue-300 font-bold px-7 py-3.5 rounded-2xl text-base flex justify-center items-center gap-2 shadow-sm hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer">
-                Contact Me <AiOutlineDownload className="text-xl text-blue-600" />
+                View Resume <AiOutlineDownload className="text-xl text-blue-600" />
               </div>
             </a>
+
+
+
           </div>
 
           {/* Social Links */}
