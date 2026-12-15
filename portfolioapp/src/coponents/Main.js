@@ -85,14 +85,13 @@ function Main() {
               </div>
             </a>
 
-            <a
+            <button
               onClick={handleResume}
-              href="#"
             >
               <div className="glass-card hover:bg-white text-slate-700 hover:text-slate-900 border border-white/90 hover:border-blue-300 font-bold px-7 py-3.5 rounded-2xl text-base flex justify-center items-center gap-2 shadow-sm hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer">
                 View Resume <AiOutlineDownload className="text-xl text-blue-600" />
               </div>
-            </a>
+            </button>
 
 
 
